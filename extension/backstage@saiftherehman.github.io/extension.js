@@ -27,7 +27,6 @@ export default class BackstageIslandExtension extends Extension {
         this._capturing = false;
         this._privateWindow = '';
         this._shareMode = '';
-        this._dismissedSaved = '';
         // null, or 'shown' / 'hidden' when the island was opened or closed
         // by hand. Cleared when a session starts or stops.
         this._userChoice = null;
@@ -112,7 +111,7 @@ export default class BackstageIslandExtension extends Extension {
             island.prompter.setScript(state.script_lines, state.prompter_line);
         island.setSessionStart(state.active ? state.started : 0, state.recording_audio);
         const saved = state.last_saved ?? '';
-        island.setSaved(!state.active && savedKey(saved) !== this._dismissedSaved ? saved : '');
+        island.setSaved(state.active ? '' : saved);
         island.setMessage(state.status || 'Backstage');
         if (state.active && !previous?.active)
             this._copyChatNotice(state.chat_notice);
@@ -184,10 +183,12 @@ export default class BackstageIslandExtension extends Extension {
             this._island.setExpanded(false);
     }
 
+    // The helper forgets the notice, so it stays closed after the screen
+    // is locked and unlocked (GNOME restarts extensions on unlock).
     _dismissSaved() {
-        this._dismissedSaved = savedKey(this._island.saved);
         this._island.setSaved('');
         this._updateVisibility();
+        this._call(this._client.dismissSaved());
     }
 
     // A teleprompter needs a script, so without one the island opens on the
@@ -337,10 +338,4 @@ export default class BackstageIslandExtension extends Extension {
         if (folder)
             Gio.AppInfo.launch_default_for_uri(Gio.File.new_for_path(folder).get_uri(), null);
     }
-}
-
-// The same key for a session folder and the encrypted file it becomes, so
-// a dismissed notice stays dismissed after encryption.
-function savedKey(path) {
-    return path.endsWith(SEALED_SUFFIX) ? path.slice(0, -SEALED_SUFFIX.length) : path;
 }

@@ -101,6 +101,7 @@ Bus name and interface `io.github.saiftherehman.Backstage`, object path
 | `JumpPrompter` | `line` | |
 | `SetPaused` | `paused` (true or false) | |
 | `SetRecording` | `mode` (`off`, `both` or `others`) | Fails while a session runs |
+| `DismissSaved` | | Clears `last_saved` (the saved notice was closed) |
 
 | Signal | Arguments | When |
 | --- | --- | --- |
@@ -118,7 +119,8 @@ State JSON fields: `active`, `kind`, `title`, `started` (Unix time), `folder`,
 `paused`, `recording` (audio mode for the next or current session),
 `recording_audio` (true while an audio file is being written), `private_windows`, `chat_notice`, `phone_url`, `phone_qr`,
 `phone_ca_url`, `phone_fingerprint`, `status`, `last_saved` (folder or
-`.backstage` file of the last session that ended, empty before the first).
+`.backstage` file of the last session that ended, empty before the first
+and after the saved notice is dismissed).
 
 Only GNOME Shell may call the helper: `service.py` asks the bus for the
 caller's process and checks that its program is in `ALLOWED_PROGRAMS`.

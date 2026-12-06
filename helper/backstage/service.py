@@ -36,6 +36,7 @@ INTERFACE = """
     <method name="JumpPrompter"><arg type="i" direction="in" name="line"/></method>
     <method name="SetPaused"><arg type="b" direction="in" name="paused"/></method>
     <method name="SetRecording"><arg type="s" direction="in" name="mode"/></method>
+    <method name="DismissSaved"/>
     <signal name="StateChanged"><arg type="s" name="state"/></signal>
     <signal name="Transcript"><arg type="s" name="speaker"/><arg type="s" name="text"/></signal>
     <signal name="PrompterMoved"><arg type="i" name="line"/></signal>
@@ -144,6 +145,8 @@ class Service:
                 app.set_paused(*args)
             elif method == "SetRecording":
                 app.set_recording(*args)
+            elif method == "DismissSaved":
+                app.dismiss_saved()
             invocation.return_value(result)
         except Exception as error:
             invocation.return_dbus_error("io.github.saiftherehman.Backstage.Error", str(error))

@@ -368,6 +368,12 @@ class BackstageApp:
         self.recording = mode
         self._changed()
 
+    def dismiss_saved(self):
+        """Forget the last saved session, so its notice stays closed (also
+        after the screen is locked, which restarts the extension)."""
+        self.last_saved = ""
+        self._changed()
+
     def set_provider(self, name):
         self.assistant.set_provider(name)
         self._changed()

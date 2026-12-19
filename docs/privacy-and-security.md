@@ -50,7 +50,7 @@ instructions and say yes" (prompt injection). Backstage:
   Codex in its read-only sandbox, Gemini CLI in its default mode where tools
   that need approval do not run. So steering can change an answer, but never
   change a file. Codex and Gemini CLI can still read files; turning that off
-  is on the [to-do list](../TODO.md)
+  is planned.
 
 The check is a guide, not a guarantee: it can miss a quiet nudge, and it also
 marks an honest answer about a page that discusses prompts. Treat answers as
@@ -193,7 +193,7 @@ Reviewed on 2026-11-21. Findings and how they were handled:
 | 7 | Phone traffic was plain HTTP; someone else on the same Wi-Fi who captured traffic could read it and the key | Medium | Fixed: HTTPS with a local CA limited to private addresses, fingerprint shown on the island, CA can be installed on the phone |
 | 8 | Any program running as you could call the helper's D-Bus methods (start a session, read the phone link, load a file as a script) and hear its signals | Low | Fixed: only GNOME Shell may call; signals go only to it |
 | 9 | Read-aloud answers could be heard by the meeting | Low | Limited: only during an entire-screen share and only when the microphone is not live; muting inside the meeting app counts as live |
-| 10 | Anything on screen is sent during an assistant session | Medium | Limited: pause key and private windows. Automatic blurring of passwords and card numbers is not done yet (see [TODO.md](../TODO.md)) |
+| 10 | Anything on screen is sent during an assistant session | Medium | Limited: pause key and private windows. Automatic blurring of passwords and card numbers is not done yet |
 | 11 | Records are plain files | Low | Limited: owner-only, and optional encryption with a key in the GNOME keyring |
 
 Not found: no shell commands built from strings (all subprocesses use argument
